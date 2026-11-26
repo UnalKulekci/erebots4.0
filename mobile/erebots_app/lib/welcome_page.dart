@@ -9,6 +9,7 @@ class MyApp extends StatelessWidget {
 
     return MaterialApp(
       home : Scaffold(
+        backgroundColor: Colors.blue, // https://fluttersensei.com/blog/change-scaffold-background-color-flutter#step-1-change-the-scaffold-background-color-using-backgroundcolor
         body: Column(
           mainAxisAlignment: MainAxisAlignment.center, // To align texts
           children: [
