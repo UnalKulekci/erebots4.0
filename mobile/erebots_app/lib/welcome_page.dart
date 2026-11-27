@@ -1,31 +1,57 @@
 import 'package:material_ui/material_ui.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+import 'home_page.dart';
+
+class WelcomePage extends StatelessWidget {
+  const WelcomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
+    var scaffold = Scaffold(
         backgroundColor: const Color(0xFFF6F8FE), // https://fluttersensei.com/blog/change-scaffold-background-color-flutter#step-1-change-the-scaffold-background-color-using-backgroundcolor
 
         body: Column(
-          mainAxisAlignment: MainAxisAlignment.center, // To align texts
           children: [
+            Spacer(flex: 5),
             CircleAvatar( // https://stackoverflow.com/questions/67283270/how-to-put-text-in-a-circle-in-flutter
-              radius: 20,
+              radius: 36,
               backgroundColor: const Color(0xFF596C85),
               foregroundColor: const Color(0xFFFFFFFF),
-              child: Text("E"),
+              child: Text("E",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 32),
+                        ),
             ),
-            Text("E R E B O T S"),
-            Text("Ask anything. Specialist AI agents answer you live :) "),
-            // In the wireframe these two are buttons, not text fields.
+
+            SizedBox(height: 16),
+            
+            Text(
+              "E R E B O T S",
+              style: TextStyle(fontSize: 28),
+            ),
+
+            SizedBox(height: 8),
+
+            Text(
+              "Ask anything. Specialist AI agents answer you live",
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Color(0xFF4F5053)),
+            ),
+
             // https://docs.flutter.dev/ui/widgets/material  (Buttons: FilledButton, OutlinedButton)
+            Spacer(flex : 2),
+            
+            // Button-1
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: FilledButton(
-                onPressed: () {},
+                
+                //https://docs.flutter.dev/ui/navigation -  Test only: opens Home Page directly. Later this opens Keycloak.
+                onPressed: () {
+                  Navigator.of(context).push(
+                                          MaterialPageRoute(builder: (context) => const HomePage()),
+                  );
+                },
                 style: FilledButton.styleFrom(
                   backgroundColor: const Color(0xFF596C85),
                   foregroundColor: const Color(0xFFFFFFFF),
@@ -34,7 +60,8 @@ class MyApp extends StatelessWidget {
                 child: Text("Sign in"),
               ),
             ),
-
+            
+            // Button- 2
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: OutlinedButton(
@@ -47,9 +74,14 @@ class MyApp extends StatelessWidget {
                 child: Text("Create account"),
               ),
             ),
+            Text(
+              "Secured by Keycloak",
+              style: TextStyle(fontSize: 12, color: Color(0xFF4F5053)),
+            ),
+            SizedBox(height: 200), // space under the buttons
           ],
         ),
-      ),
-    );
+      );
+    return scaffold;
   }
 }
