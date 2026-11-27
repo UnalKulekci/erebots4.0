@@ -52,3 +52,4 @@ app.*.map.json
 
 # Editor settings that are specific to one machine
 .vscode/settings.json
+todo.md
