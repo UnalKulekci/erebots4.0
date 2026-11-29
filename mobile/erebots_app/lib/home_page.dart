@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+
+// TODO : Chat widget - https://medium.com/@ximya/tips-and-tricks-for-implementing-a-successful-chat-ui-in-flutter-190cd81bdc64
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
