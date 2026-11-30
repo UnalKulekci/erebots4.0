@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'chat_page.dart';
+import 'my_chats_drawer.dart';
 
 // TODO : Chat widget - https://medium.com/@ximya/tips-and-tricks-for-implementing-a-successful-chat-ui-in-flutter-190cd81bdc64
+// Once the chat page is added, a link between it and the home page will be established. Check out the article at the link... 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -10,9 +13,10 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF6F8FE),
       
-      appBar: AppBar( // Test only: the AppBar shows a ← back arrow by itself, because Home was opened with Navigator.push
+      appBar: AppBar( // Shows ☰ by itself because this page has a drawer (instead of the ← back arrow)
         backgroundColor: const Color(0xFFF6F8FE),
       ),
+      drawer: const MyChatsDrawer(), // "My chats" panel
       body : Column(
         children: [
           Spacer(flex: 5),
@@ -36,11 +40,15 @@ class HomePage extends StatelessWidget {
 
           SizedBox(height: 24),
 
-          // Suggestions: Tapping one will send its text to the chat (after adding chat widget etc..)
+          //TODO ::  Suggestions: for now each one just opens the Chat page. Later it will send its text to the chat.. 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 5),
             child: OutlinedButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (context) => const ChatPage()),
+                );
+              },
               style: OutlinedButton.styleFrom(
                 foregroundColor: const Color(0xFF4F5053),
                 side: const BorderSide(color: Color(0xFFC5C6CD)),
@@ -52,7 +60,11 @@ class HomePage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 5),
             child: OutlinedButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (context) => const ChatPage()),
+                );
+              },
               style: OutlinedButton.styleFrom(
                 foregroundColor: const Color(0xFF4F5053),
                 side: const BorderSide(color: Color(0xFFC5C6CD)),
@@ -64,7 +76,11 @@ class HomePage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 5),
             child: OutlinedButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (context) => const ChatPage()),
+                );
+              },
               style: OutlinedButton.styleFrom(
                 foregroundColor: const Color(0xFF4F5053),
                 side: const BorderSide(color: Color(0xFFC5C6CD)),
