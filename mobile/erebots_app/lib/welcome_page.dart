@@ -1,4 +1,5 @@
 import 'package:erebots_app/auth.dart';
+import 'package:erebots_app/chat_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'home_page.dart';
@@ -47,7 +48,6 @@ class WelcomePage extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: FilledButton(
                 
-                
                 onPressed: () async {
                   final user = await manager.loginAuthorizationCodeFlow(); // Await sayesinde login olana kadar bekleyecek olmasaydi direk homepage acilirdi
                   if(user != null) {
@@ -69,7 +69,15 @@ class WelcomePage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: OutlinedButton(
-                onPressed: () {},
+                
+                onPressed: () async {
+                  final user = await manager.loginAuthorizationCodeFlow(promptOverride: ['create']); // Await sayesinde login olana kadar bekleyecek olmasaydi direk homepage acilirdi
+                  if(user != null) {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (context) => const HomePage()),
+                    );
+                  }
+                },
                 style: OutlinedButton.styleFrom(
                   foregroundColor: const Color(0xFF1E2022),
                   side: const BorderSide(color: Color(0xFF75777D)),
