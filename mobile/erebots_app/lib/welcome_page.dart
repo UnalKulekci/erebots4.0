@@ -1,3 +1,4 @@
+import 'package:erebots_app/auth.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'home_page.dart';
@@ -46,11 +47,14 @@ class WelcomePage extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: FilledButton(
                 
-                //https://docs.flutter.dev/ui/navigation -  Test only: opens Home Page directly. Later this opens Keycloak.
-                onPressed: () {
-                  Navigator.of(context).push(
-                                          MaterialPageRoute(builder: (context) => const HomePage()),
-                  );
+                
+                onPressed: () async {
+                  final user = await manager.loginAuthorizationCodeFlow(); // Await sayesinde login olana kadar bekleyecek olmasaydi direk homepage acilirdi
+                  if(user != null) {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (context) => const HomePage()),
+                    );
+                  }
                 },
                 style: FilledButton.styleFrom(
                   backgroundColor: const Color(0xFF596C85),
