@@ -1,11 +1,19 @@
 import 'package:erebots_app/auth.dart';
 import 'package:erebots_app/chat_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:oidc/oidc.dart'; // OidcException icin
 
 import 'home_page.dart';
 
-class WelcomePage extends StatelessWidget {
+class WelcomePage extends StatefulWidget {
   const WelcomePage({super.key});
+
+  @override
+  State<WelcomePage> createState() => _WelcomePageState();
+}
+
+class _WelcomePageState extends State<WelcomePage> {
+  bool _waiting = false;
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +56,19 @@ class WelcomePage extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: FilledButton(
                 
-                onPressed: () async {
-                  final user = await manager.loginAuthorizationCodeFlow(); // Await sayesinde login olana kadar bekleyecek olmasaydi direk homepage acilirdi
-                  if(user != null) {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(builder: (context) => const HomePage()),
-                    );
+                onPressed: _waiting ? null : () async { // null - Butonu gri yapmak icin 
+                  setState(() => _waiting = true);
+                  try {
+                    final user = await manager.loginAuthorizationCodeFlow();
+                    if (user != null && context.mounted) {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (context) => const HomePage()),
+                      );
+                    }
+                  } on OidcException {
+                    // Zaman asimi (sekme kapatildi vb.): sadece butonlari geri ac
+                  } finally {
+                    if (mounted) setState(() => _waiting = false);
                   }
                 },
                 style: FilledButton.styleFrom(
@@ -70,12 +85,19 @@ class WelcomePage extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: OutlinedButton(
                 
-                onPressed: () async {
-                  final user = await manager.loginAuthorizationCodeFlow(promptOverride: ['create']); // Await sayesinde login olana kadar bekleyecek olmasaydi direk homepage acilirdi
-                  if(user != null) {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(builder: (context) => const HomePage()),
-                    );
+                onPressed: _waiting ? null : () async {
+                  setState(() => _waiting = true);
+                  try {
+                    final user = await manager.loginAuthorizationCodeFlow(promptOverride: ['create']); 
+                    if (user != null && context.mounted) {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (context) => const HomePage()),
+                      );
+                    }
+                  } on OidcException {
+                    // Zaman asimi (sekme kapatildi vb.): sadece butonlari geri ac
+                  } finally {
+                    if (mounted) setState(() => _waiting = false);
                   }
                 },
                 style: OutlinedButton.styleFrom(
@@ -90,7 +112,7 @@ class WelcomePage extends StatelessWidget {
               "Secured by Keycloak",
               style: TextStyle(fontSize: 12, color: Color(0xFF4F5053)),
             ),
-            SizedBox(height: 200), // space under the buttons
+            SizedBox(height: 200),
           ],
         ),
       );
