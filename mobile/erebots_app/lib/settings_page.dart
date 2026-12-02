@@ -1,4 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:oidc/oidc.dart'; // OidcException icin
+
+import 'assistant_picker_page.dart';
+import 'auth.dart';
 
 // Currently, this is just for demonstration purposes
 class SettingsPage extends StatelessWidget {
@@ -43,7 +47,21 @@ class SettingsPage extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.logout, color: Color(0xFFBA1A1A)),
             title: Text("Sign out", style: TextStyle(color: Color(0xFFBA1A1A))),
-            onTap: () {},
+            onTap: () async {
+              try {
+                await manager.logout(); 
+              } on OidcException {
+                return;
+              }
+
+              // 3) Back to the assistant picker, closing every page on the way
+              if (context.mounted) {
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (context) => const AssistantPickerPage()),
+                  (route) => false,
+                );
+              }
+            },
           ),
 
           Divider(color: Color(0xFFC5C6CD)),
