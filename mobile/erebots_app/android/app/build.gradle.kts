@@ -27,7 +27,7 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        manifestPlaceholders["oidcRedirectScheme"] = "ch.hevs.erebots.erebots_app"
+        manifestPlaceholders["oidcRedirectScheme"] = "ch.hevs.erebots.erebotsapp"
     }
 
     buildTypes {
