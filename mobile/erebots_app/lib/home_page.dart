@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'assistant.dart';
 import 'chat_page.dart';
 import 'my_chats_drawer.dart';
 
@@ -15,6 +16,7 @@ class HomePage extends StatelessWidget {
       
       appBar: AppBar( // Shows ☰ by itself because this page has a drawer (instead of the ← back arrow)
         backgroundColor: const Color(0xFFF6F8FE),
+        title: Text(selectedAssistant.name, style: TextStyle(fontSize: 18)), // which assistant you are in
       ),
       drawer: const MyChatsDrawer(), // "My chats" panel
       body : Column(

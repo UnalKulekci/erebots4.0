@@ -5,6 +5,8 @@ import 'package:oidc/oidc.dart';
 import 'package:oidc_default_store/oidc_default_store.dart';
 import 'dart:io';
 
+import 'assistant.dart';
+
 Uri getRedirectUri() {
   if (Platform.isAndroid) {
     return Uri.parse('ch.hevs.erebots.erebotsapp:/callback'); // Android: uygulamaya geri doner
@@ -13,23 +15,31 @@ Uri getRedirectUri() {
   }
 }
 
+// Creaate a manager according to selected assistand on the assistant_picker_page.
+OidcUserManager chooseManager(Assistant assistant) {
+  return OidcUserManager.lazy(
+    id: assistant.name, // each assistant keeps its tokens in its own box on the device
 
-final manager = OidcUserManager.lazy(
-  
-  discoveryDocumentUri: OidcUtils.getOpenIdConfigWellKnownUri(
-    Uri.parse('https://auth.erebots.local/realms/erebots'), // projenin Keycloak'i (Docker)
-  ),
-  clientCredentials: const OidcClientAuthentication.none( 
-    clientId: 'erebots-mobile',
-  ),
+    discoveryDocumentUri: OidcUtils.getOpenIdConfigWellKnownUri(
+      Uri.parse(assistant.iss), // e.g. https://auth.erebots.local/realms/personal
+    ),
+    clientCredentials: OidcClientAuthentication.none(
+      clientId: assistant.clientId,
+    ),
 
-  store: OidcDefaultStore(),
+    store: OidcDefaultStore(),
 
-  settings: OidcUserManagerSettings(
-    redirectUri: getRedirectUri(),
-    scope: ['openid', 'profile', 'email'],
-    options: const OidcPlatformSpecificOptions(
-      windows: OidcPlatformSpecificOptions_Native(flowTimeoutSeconds: 120),
-  ),
-),
-);
+    settings: OidcUserManagerSettings(
+      redirectUri: getRedirectUri(),
+      postLogoutRedirectUri: getRedirectUri(), // after sign out Keycloak sends the browser back here
+      scope: ['openid', 'profile', 'email'],
+      options: const OidcPlatformSpecificOptions(
+        windows: OidcPlatformSpecificOptions_Native(flowTimeoutSeconds: 60),
+      ),
+    ),
+  );
+}
+
+// The manager in use. At the start it belongs to the first assistant.
+// The picker page replaces it when the user taps an assistant.
+OidcUserManager manager = chooseManager(assistants[0]);

@@ -3,7 +3,7 @@ import 'package:erebots_app/chat_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oidc/oidc.dart'; // OidcException icin
 
-import 'home_page.dart';
+import 'home_page.dart'; 
 
 class WelcomePage extends StatefulWidget {
   const WelcomePage({super.key});
@@ -19,6 +19,12 @@ class _WelcomePageState extends State<WelcomePage> {
   Widget build(BuildContext context) {
     var scaffold = Scaffold(
         backgroundColor: const Color(0xFFF6F8FE), // https://fluttersensei.com/blog/change-scaffold-background-color-flutter#step-1-change-the-scaffold-background-color-using-backgroundcolor
+
+        // Shows the ← back arrow by itself, because this page was opened with Navigator.push
+        // from the assistant picker. The user can go back if they picked the wrong assistant.
+        appBar: AppBar(
+          backgroundColor: const Color(0xFFF6F8FE),
+        ),
 
         body: Column(
           children: [

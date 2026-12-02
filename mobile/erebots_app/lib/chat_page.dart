@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'assistant.dart';
+
 //TODO ::  This page will update later for SSE. Currently, this is just for demonstration purposes
 class ChatPage extends StatelessWidget {
   const ChatPage({super.key});
@@ -11,7 +13,7 @@ class ChatPage extends StatelessWidget {
 
       appBar: AppBar(
         backgroundColor: const Color(0xFFF6F8FE),
-        title: Text("New chat", style: TextStyle(fontSize: 18)),
+        title: Text("${selectedAssistant.name} · New chat", style: TextStyle(fontSize: 18)), // e.g. "Personal · New chat"
         bottom: PreferredSize( // divider under the app bar
           preferredSize: const Size.fromHeight(1),
           child: Divider(height: 1, color: Color(0xFFC5C6CD)),
