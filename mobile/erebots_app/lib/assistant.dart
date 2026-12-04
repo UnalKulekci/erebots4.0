@@ -22,15 +22,15 @@ const List<Assistant> assistants = [
   Assistant(
     name: 'Erebots',
     description: 'Unit conversions',
-    url: 'https://app.erebots.local',
-    iss: 'https://auth.erebots.local/realms/erebots',
+    url: 'https://app1.erebots.local',
+    iss: 'https://app1-auth.erebots.local/realms/erebots',
     clientId: 'erebots-mobile',
   ),
   Assistant(
     name: 'Personal',
     description: 'Your personal notes and details',
-    url: 'http://localhost:7861',
-    iss: 'https://auth.erebots.local/realms/personal',
+    url: 'https://app2.erebots.local',
+    iss: 'https://app2-auth.erebots.local/realms/erebots',
     clientId: 'erebots-mobile',
   ),
 
