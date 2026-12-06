@@ -1,12 +1,12 @@
-// Login'den once secilen assistant'larin bilgileri.
-// Her assistant ayri bir Erebots kurulumu: kendi sunucusu ve kendi Keycloak realm'i var.
+// The assistants the user can choose from before signing in.
+// Each assistant is a separate Erebots instance with its own server and its own Keycloak.
 
 class Assistant {
-  final String name;        // ekranda gorunen ad
-  final String description; // ekranda adin altinda gorunen kisa aciklama
-  final String url;         // Erebots sunucusunun adresi (chat istekleri buraya gider)
-  final String iss;         // Keycloak realm'inin adresi (login burada olur)
-  final String clientId;    // Keycloak'taki client'in adi
+  final String name;        // name shown on the screen
+  final String description; // short text shown under the name
+  final String url;         // address of the Erebots server (chat requests go here)
+  final String iss;         // address of the Keycloak realm (login happens here)
+  final String clientId;    // name of the client in Keycloak
 
   const Assistant({
     required this.name,
@@ -17,8 +17,8 @@ class Assistant {
   });
 }
 
-// Uygulamadaki assistant listesi
-const List<Assistant> assistants = [
+// The list of assistants in the app
+final List<Assistant> assistants = [
   Assistant(
     name: 'Erebots',
     description: 'Unit conversions',
@@ -34,9 +34,9 @@ const List<Assistant> assistants = [
     clientId: 'erebots-mobile',
   ),
 
-  // Yani bir asistan olusturulursa buraya eklenmeli
+  // New assistants go here
 ];
 
-// Kullanicinin sectigi assistant. Basta ilk assistant.
-// Secim sayfasi, karta tiklaninca bunu degistirir; Home ve Chat sayfalari adini gosterir.
+// The assistant the user chose. At the start it is the first one.
+// The picker page changes it when the user taps a card; the Home and Chat pages show its name.
 Assistant selectedAssistant = assistants[0];
