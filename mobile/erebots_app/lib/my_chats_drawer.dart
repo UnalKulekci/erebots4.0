@@ -1,18 +1,34 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'chat_page.dart';
 import 'settings_page.dart';
 
-// Draft: the "My chats" panel that slides in from the left (opened with ☰).
-// Fake chats only. Note: the backend keeps ONE chat history per user for now.
+// The panel that slides in from the left (opened with ☰).
+// There is no chat list yet: the backend keeps ONE chat history per user for now.
 class MyChatsDrawer extends StatelessWidget {
   const MyChatsDrawer({super.key});
 
   // Closes the panel, then opens the given page
   void openPage(BuildContext context, Widget page) {
     Navigator.of(context).pop();
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (context) => page),
+    Navigator.of(context).push(MaterialPageRoute(builder: (context) => page));
+  }
+
+  // https://stackoverflow.com/questions/62536438/how-to-show-a-popup-on-app-start-in-flutter
+  // https://api.flutter.dev/flutter/material/showDialog.html
+  // Tells the user that several chats are not possible yet
+  void showNewChatInfo(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text("Coming soon"),
+        content: Text("Multiple chats are under development."),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text("OK"),
+          ),
+        ],
+      ),
     );
   }
 
@@ -26,14 +42,14 @@ class MyChatsDrawer extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: Text("My chats", style: TextStyle(fontSize: 22)),
+              child: Text("Chats", style: TextStyle(fontSize: 22)),
             ),
 
             // New chat button
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: OutlinedButton.icon(
-                onPressed: () => openPage(context, const ChatPage()),
+                onPressed: () => showNewChatInfo(context),
                 icon: Icon(Icons.add),
                 label: Text("New chat"),
                 style: OutlinedButton.styleFrom(
@@ -45,24 +61,6 @@ class MyChatsDrawer extends StatelessWidget {
             ),
 
             SizedBox(height: 8),
-
-            // Chat list (fake). Later this comes from the chat history.
-            ListTile(
-              title: Text("Convert 70 kg to pounds"),
-              onTap: () => openPage(context, const ChatPage()),
-            ),
-            ListTile(
-              title: Text("Plan my week"),
-              onTap: () => openPage(context, const ChatPage()),
-            ),
-            ListTile(
-              title: Text("Explain OAuth simply"),
-              onTap: () => openPage(context, const ChatPage()),
-            ),
-            ListTile(
-              title: Text("Ideas for a weekend trip"),
-              onTap: () => openPage(context, const ChatPage()),
-            ),
 
             Spacer(), // pushes the user row to the bottom
 
