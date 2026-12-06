@@ -3,8 +3,6 @@ import 'package:erebots_app/chat_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oidc/oidc.dart'; // OidcException icin
 
-import 'home_page.dart'; 
-
 class WelcomePage extends StatefulWidget {
   const WelcomePage({super.key});
 
@@ -67,8 +65,9 @@ class _WelcomePageState extends State<WelcomePage> {
                   try {
                     final user = await manager.loginAuthorizationCodeFlow();
                     if (user != null && context.mounted) {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(builder: (context) => const HomePage()),
+                      Navigator.of(context).pushAndRemoveUntil(
+                        MaterialPageRoute(builder: (context) => const ChatPage()),
+                        (route) => false, // Remove all previous routes  https://medium.com/@aadi_252/mastering-flutter-navigation-a-complete-guide-to-navigator-push-types-and-methods-149e0e4652b5
                       );
                     }
                   } on OidcException {
@@ -96,8 +95,9 @@ class _WelcomePageState extends State<WelcomePage> {
                   try {
                     final user = await manager.loginAuthorizationCodeFlow(promptOverride: ['create']); 
                     if (user != null && context.mounted) {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(builder: (context) => const HomePage()),
+                      Navigator.of(context).pushAndRemoveUntil(
+                        MaterialPageRoute(builder: (context) => const ChatPage()),
+                        (route) => false, // Remove all previous routes
                       );
                     }
                   } on OidcException {
