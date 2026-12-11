@@ -202,6 +202,8 @@ class Settings:
             policy (https + globally routable) would reject.
         a2a_parked_task_ttl: Seconds a task parked in ``input-required`` stays
             open before it is canceled; ``0`` disables expiry.
+        a2a_grpc_port: Port of the A2A gRPC server, next to JSON-RPC and
+            HTTP+JSON; ``0`` (the default) leaves gRPC off.
         database_url: SQLAlchemy async URL for the application database.
         internal_client_id: Confidential Keycloak client for service-to-service
             auth on ``/a2a/*`` and ``/tools/*``.
@@ -350,6 +352,12 @@ class Settings:
     # has moved on and the parked task would otherwise stay open forever.
     # 0 disables expiry.
     a2a_parked_task_ttl: int = _get_int("a2a_parked_task_ttl", 900)
+
+    # Port of the A2A gRPC server. gRPC needs HTTP/2, which the ASGI server on
+    # app_port does not speak, so it gets a server and a port of its own. It
+    # serves the same request handlers as JSON-RPC and HTTP+JSON. 0 keeps it off.
+    a2a_grpc_port: int = _get_int("a2a_grpc_port", 0)
+    
 
     # SQLAlchemy async URL for the application database (UserContext etc.).
     # Distinct from Keycloak's own DB (a separate Postgres instance).

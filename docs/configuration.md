@@ -102,6 +102,7 @@ untrusted input becomes prompt material.
 |---|---|---|
 | `a2a_persistent_tasks` | `false` | Keep A2A tasks in the database instead of memory. **Required when more than one API instance serves the same users.** |
 | `a2a_parked_task_ttl` | `900` (15 min) | How long a task parked on a question stays resumable. |
+| `a2a_grpc_port` | `0` (off) | Serve the A2A gRPC binding on this port, beside JSON-RPC and HTTP+JSON. It needs a port of its own because gRPC runs over HTTP/2, which the server on `app_port` does not speak. |
 | `a2a_conformance_agent` | `false` | Mount the `/a2a/tck` and `/a2a/tck-minimal` fixtures. For a conformance run only — they serve canned payloads. See [tck.md](tck.md). |
 
 ### Relaxations — off by default
