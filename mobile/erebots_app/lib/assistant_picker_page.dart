@@ -60,21 +60,72 @@ class _AssistantPickerPageState extends State<AssistantPickerPage> {
     }
   }
 
-  // Adding is not possible yet: the user would have to know the server and Keycloak addresses
-  void showAddInfo() {
-    showDialog(
+  // Opens a form: the user writes a name and the server address
+  Future<void> addAssistant() async {
+    final nameController = TextEditingController();
+    final urlController = TextEditingController();
+
+    // 1. Show the form and wait for Add or Cancel
+    final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text("Coming soon"),
-        content: Text("Adding assistants is under development."),
+        title: Text("Add assistant"),
+        content: Column(
+          mainAxisSize: MainAxisSize.min, // only as tall as the two fields
+          children: [
+            TextField(
+              controller: nameController,
+              decoration: InputDecoration(labelText: "Name"),
+            ),
+            TextField(
+              controller: urlController,
+              decoration: InputDecoration(
+                labelText: "Server address",
+                hintText: "https://app2.erebots.local",
+              ),
+            ),
+          ],
+        ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text("OK"),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text("Cancel"),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text("Add"),
           ),
         ],
       ),
     );
+    if (confirmed != true) return;
+
+    final name = nameController.text.trim();
+    final url = urlController.text.trim();
+    if (name == '' || url == '') return; // nothing typed
+
+    // 2. Ask the server where its Keycloak is
+    final iss = await findKeycloak(url);
+    if (!mounted) return;
+    if (iss == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Could not find the server: $url")),
+      );
+      return;
+    }
+
+    // 3. Add the new assistant to the list and redraw the screen
+    setState(() {
+      assistants.add(
+        Assistant(
+          name: name,
+          description: url,
+          url: url,
+          iss: iss,
+          clientId: 'erebots-mobile', // the same for every server
+        ),
+      );
+    });
   }
 
   @override
@@ -141,9 +192,9 @@ class _AssistantPickerPageState extends State<AssistantPickerPage> {
                   ),
                 ),
 
-              // + button: only shows a message for now
+              // + button: opens the form
               OutlinedButton.icon(
-                onPressed: showAddInfo,
+                onPressed: addAssistant,
                 icon: Icon(Icons.add),
                 label: Text("Add assistant"),
                 style: OutlinedButton.styleFrom(

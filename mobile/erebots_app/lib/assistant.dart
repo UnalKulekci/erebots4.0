@@ -1,6 +1,8 @@
 // The assistants the user can choose from before signing in.
 // Each assistant is a separate Erebots instance with its own server and its own Keycloak.
 
+import 'package:http/http.dart' as http;
+
 class Assistant {
   final String name;        // name shown on the screen
   final String description; // short text shown under the name
@@ -36,6 +38,25 @@ final List<Assistant> assistants = [
 
   // New assistants go here
 ];
+
+// Finds the Keycloak address (iss) of a server.
+// /api/auth/login sends the browser to Keycloak, e.g.
+// https://app2-auth.erebots.local/realms/erebots/protocol/openid-connect/auth?...
+// We do not follow it, we only read the address and keep the part before "/protocol/".
+Future<String?> findKeycloak(String serverUrl) async {
+  final request = http.Request('GET', Uri.parse('$serverUrl/api/auth/login'));
+  request.followRedirects = false; // stay here, only read where it wants to go
+
+  try {
+    final response = await request.send();
+    final location = response.headers['location']; // the Keycloak address
+    if (location == null) return null;
+    return location.split('/protocol/')[0];
+  } catch (e) {
+    print('Could not reach the server: $e');
+    return null;
+  }
+}
 
 // The assistant the user chose. At the start it is the first one.
 // The picker page changes it when the user taps a card; the Home and Chat pages show its name.
