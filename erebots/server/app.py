@@ -23,6 +23,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from erebots.agents.a2a.conformance import create_conformance_app
+from erebots.agents.a2a.grpc_server import create_grpc_server
 from erebots.agents.a2a.push import aclose_webhook_client
 from erebots.agents.loader import load_agents
 from erebots.api.auth_middleware import auth_dispatch, extract_user_token
@@ -165,7 +166,17 @@ def create_app(
                 # every tool call fails on a missing task group.
                 for server in mcp_apps.values():
                     await stack.enter_async_context(server.session_manager.run())
+
+                if settings.a2a_grpc_port > 0:
+                    handler = a2a_apps["conversion"].state.a2a_handler
+                    g_server, g_port  = create_grpc_server(handler, settings.a2a_grpc_port)
+                    await g_server.start()
+                    print("LOG[grpc] : gRPC server is running")
                 yield
+                
+                if settings.a2a_grpc_port > 0 :
+                    await g_server.stop(5)
+            
         finally:
             # Close the orchestrator's pooled A2A connections, the shared
             # webhook client (a mounted A2A app gets no lifespan of its own,
