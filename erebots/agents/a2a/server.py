@@ -1029,7 +1029,9 @@ def create_a2a_app(
 
     Returns:
         A Starlette app serving the agent card and both bindings (JSON-RPC and
-        HTTP+JSON), which share one request handler.
+        HTTP+JSON), which share one request handler. That handler is also
+        exposed as ``app.state.a2a_handler``, so a binding served outside this
+        app (gRPC) can answer through the same handler.
     """
     # Advertise the endpoint with a trailing slash: the JSON-RPC route lives at
     # "/" *inside* this mounted app, so clients that POST the card's URL verbatim
@@ -1049,7 +1051,7 @@ def create_a2a_app(
         push_sender=push_sender,
         extended_agent_card=extended_card,
     )
-    return Starlette(
+    app = Starlette(
         routes=build_routes(handler, card),
         middleware=[
             Middleware(JsonContentTypeGuard),
@@ -1057,3 +1059,5 @@ def create_a2a_app(
             Middleware(LenientJsonBodies),
         ],
     )
+    app.state.a2a_handler = handler
+    return app
