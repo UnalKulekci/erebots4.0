@@ -1,6 +1,7 @@
 // The assistants the user can choose from before signing in.
 // Each assistant is a separate Erebots instance with its own server and its own Keycloak.
 
+import 'package:flutter/foundation.dart'; // debugPrint
 import 'package:http/http.dart' as http;
 
 class Assistant {
@@ -53,7 +54,7 @@ Future<String?> findKeycloak(String serverUrl) async {
     if (location == null) return null;
     return location.split('/protocol/')[0];
   } catch (e) {
-    print('Could not reach the server: $e');
+    debugPrint('Could not reach the server: $e');
     return null;
   }
 }

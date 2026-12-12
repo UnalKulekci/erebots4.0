@@ -44,12 +44,12 @@ class _ChatPageState extends State<ChatPage> {
     // 1. Get the token
     final user = manager.currentUser;
     if (user == null) {
-      print('No user: sign in first.');
+      debugPrint('No user: sign in first.');
       return;
     }
     final token = user.token.accessToken;
     if (token == null) {
-      print('No access token.');
+      debugPrint('No access token.');
       return;
     }
 
@@ -61,20 +61,19 @@ class _ChatPageState extends State<ChatPage> {
         headers: {'Authorization': 'Bearer $token'},
       );
     } catch (e) {
-      print('Could not reach the server: $e');
+      debugPrint('Could not reach the server: $e');
       return;
     }
 
     // 3. Check the status code: it should be 200
     if (response.statusCode != 200) {
-      print('History error: ${response.statusCode}');
+      debugPrint('History error: ${response.statusCode}');
       return;
     }
 
     // 4. Turn the JSON text into a Map
     // e.g. {"history": [{"role": "user", "content": "Hi"}, ...], "persisted": true}
     final data = jsonDecode(response.body);
-    print('History: ${data['history'].length} messages, persisted: ${data['persisted']}');
 
     // The user may have left the page while we were waiting
     if (!mounted) return;
@@ -99,12 +98,12 @@ class _ChatPageState extends State<ChatPage> {
     // 1. Get the token (from the Keycloak login)
     final user = manager.currentUser;
     if (user == null) {
-      print('No token: sign in first.');
+      debugPrint('No token: sign in first.');
       return;
     }
     final token = user.token.accessToken;
     if (token == null) {
-      print('No access token in the login result.');
+      debugPrint('No access token in the login result.');
       return;
     }
 
@@ -130,7 +129,7 @@ class _ChatPageState extends State<ChatPage> {
     try {
       response = await client.send(request);
     } catch (e) {
-      print('Could not reach the server: $e');
+      debugPrint('Could not reach the server: $e');
       setState(() {
         messages.last['text'] = 'Could not reach the server.';
         waiting = false;
@@ -143,17 +142,17 @@ class _ChatPageState extends State<ChatPage> {
       final error = await response.stream.bytesToString();
       switch (response.statusCode) {
         case 401:
-          print('401: Not signed in. The token is missing or has expired.');
+          debugPrint('401: Not signed in. The token is missing or has expired.');
         case 400:
-          print('400: The body is not JSON.');
+          debugPrint('400: The body is not JSON.');
         case 413:
-          print('413: The message is too large.');
+          debugPrint('413: The message is too large.');
         case 422:
-          print('422: The body has a wrong or extra field.');
+          debugPrint('422: The body has a wrong or extra field.');
         default:
-          print('${response.statusCode}: Unexpected error.');
+          debugPrint('${response.statusCode}: Unexpected error.');
       }
-      print('Server response: $error');
+      debugPrint('Server response: $error');
       setState(() {
         messages.last['text'] = 'Error ${response.statusCode}';
         waiting = false;
@@ -198,9 +197,6 @@ class _ChatPageState extends State<ChatPage> {
           setState(() {
             messages.last['text'] = 'Error: ${data['text']}';
           });
-        }
-        if (event == 'done') {
-          print('Stream finished.');
         }
       }
     }

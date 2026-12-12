@@ -21,7 +21,7 @@ Future<void> main() async {
           .setTrustedCertificatesBytes(cert.buffer.asUint8List());
     } catch (e) {
       // The file is not in assets/certs/: the app still opens, but HTTPS calls will fail
-      print('Certificate not found: see android-emulator-setup.md (Step 5)');
+      debugPrint('Certificate not found: see android-emulator-setup.md (Step 5)');
     }
   }
 
