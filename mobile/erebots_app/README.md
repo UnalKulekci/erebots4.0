@@ -138,9 +138,10 @@ flutter analyze
 flutter test
 ```
 
-There is only one widget test for now (`test/widget_test.dart`: the Welcome page
-shows the app name and the tagline). Tests for login, the assistant list and the
-chat are not written yet. They need a fake Keycloak and a fake Erebots server.
+Tests were not the focus of this project. There is one small widget test
+(`test/widget_test.dart`). I wrote it at the start, when I built the Welcome page,
+to try Flutter's test tools: it checks that the app name and the tagline are
+shown.
 
 ## Not done yet
 
