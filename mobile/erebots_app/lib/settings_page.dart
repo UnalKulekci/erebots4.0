@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:oidc/oidc.dart'; // OidcException icin
+import 'package:oidc/oidc.dart'; // OidcException
 
 import 'assistant_picker_page.dart';
 import 'auth.dart';
 
-// Currently, this is just for demonstration purposes
+// Only Sign out works for now; the other items are placeholders.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
@@ -49,12 +49,12 @@ class SettingsPage extends StatelessWidget {
             title: Text("Sign out", style: TextStyle(color: Color(0xFFBA1A1A))),
             onTap: () async {
               try {
-                await manager.logout(); 
+                await manager.logout(); // 1) sign out at Keycloak
               } on OidcException {
                 return;
               }
 
-              // 3) Back to the assistant picker, closing every page on the way
+              // 2) Back to the assistant picker, closing every page on the way
               if (context.mounted) {
                 Navigator.of(context).pushAndRemoveUntil(
                   MaterialPageRoute(builder: (context) => const AssistantPickerPage()),

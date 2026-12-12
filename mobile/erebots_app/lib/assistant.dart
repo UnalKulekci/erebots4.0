@@ -59,5 +59,5 @@ Future<String?> findKeycloak(String serverUrl) async {
 }
 
 // The assistant the user chose. At the start it is the first one.
-// The picker page changes it when the user taps a card; the Home and Chat pages show its name.
+// The picker page changes it when the user taps a card; the Chat page shows its name.
 Assistant selectedAssistant = assistants[0];

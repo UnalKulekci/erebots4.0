@@ -9,19 +9,19 @@ import 'assistant.dart';
 
 Uri getRedirectUri() {
   if (Platform.isAndroid) {
-    return Uri.parse('ch.hevs.erebots.erebotsapp:/callback'); // Android: uygulamaya geri doner
+    return Uri.parse('ch.hevs.erebots.erebotsapp:/callback'); // Android: back to the app
   } else {
     return Uri.parse('http://localhost:4100/callback');       // Windows: loopback port
   }
 }
 
-// Creaate a manager according to selected assistand on the assistant_picker_page.
+// Creates a manager for the assistant selected on the assistant picker page.
 OidcUserManager chooseManager(Assistant assistant) {
   return OidcUserManager.lazy(
     id: assistant.name, // each assistant keeps its tokens in its own box on the device
 
     discoveryDocumentUri: OidcUtils.getOpenIdConfigWellKnownUri(
-      Uri.parse(assistant.iss), // e.g. https://auth.erebots.local/realms/personal
+      Uri.parse(assistant.iss), // e.g. https://app1-auth.erebots.local/realms/erebots
     ),
     clientCredentials: OidcClientAuthentication.none(
       clientId: assistant.clientId,

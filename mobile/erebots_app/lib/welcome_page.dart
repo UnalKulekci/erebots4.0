@@ -1,7 +1,7 @@
 import 'package:erebots_app/auth.dart';
 import 'package:erebots_app/chat_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:oidc/oidc.dart'; // OidcException icin
+import 'package:oidc/oidc.dart'; // OidcException
 
 class WelcomePage extends StatefulWidget {
   const WelcomePage({super.key});
@@ -55,12 +55,12 @@ class _WelcomePageState extends State<WelcomePage> {
             // https://docs.flutter.dev/ui/widgets/material  (Buttons: FilledButton, OutlinedButton)
             Spacer(flex : 2),
             
-            // Button-1
+            // Sign in button
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: FilledButton(
                 
-                onPressed: _waiting ? null : () async { // null - Butonu gri yapmak icin 
+                onPressed: _waiting ? null : () async { // null = the button is disabled (grey)
                   setState(() => _waiting = true);
                   try {
                     final user = await manager.loginAuthorizationCodeFlow();
@@ -71,7 +71,7 @@ class _WelcomePageState extends State<WelcomePage> {
                       );
                     }
                   } on OidcException {
-                    // Zaman asimi (sekme kapatildi vb.): sadece butonlari geri ac
+                    // Timeout or the browser tab was closed: only turn the buttons back on
                   } finally {
                     if (mounted) setState(() => _waiting = false);
                   }
@@ -85,7 +85,7 @@ class _WelcomePageState extends State<WelcomePage> {
               ),
             ),
             
-            // Button- 2
+            // Create account button
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: OutlinedButton(
@@ -101,7 +101,7 @@ class _WelcomePageState extends State<WelcomePage> {
                       );
                     }
                   } on OidcException {
-                    // Zaman asimi (sekme kapatildi vb.): sadece butonlari geri ac
+                    // Timeout or the browser tab was closed: only turn the buttons back on
                   } finally {
                     if (mounted) setState(() => _waiting = false);
                   }

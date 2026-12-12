@@ -39,7 +39,7 @@ class _ChatPageState extends State<ChatPage> {
     super.dispose();
   }
 
-  // Loads the old messages with GET /api/chat/history and shows them on the screen - Like index.html loadHistory()
+  // Loads the old messages with GET /api/chat/history and shows them on the screen (like loadHistory() in examples/web/index.html)
   Future<void> loadHistory() async {
     // 1. Get the token
     final user = manager.currentUser;
