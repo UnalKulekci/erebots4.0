@@ -4,6 +4,16 @@ import grpc
 from a2a.server.request_handlers import GrpcHandler, RequestHandler
 from a2a.types import a2a_pb2_grpc
 
+from erebots.config import settings
+from erebots.security.keycloak import KeycloakError, decode_token
+
+
+def _deny(code: grpc.StatusCode, message: str) -> grpc.RpcMethodHandler:
+    async def abort(request, context):
+        await context.abort(code, message)
+
+    return grpc.unary_unary_rpc_method_handler(abort)
+
 
 # https://grpc.io/docs/languages/python/basics/
 def create_grpc_server(
