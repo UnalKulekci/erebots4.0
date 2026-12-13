@@ -127,15 +127,29 @@ def build_agents(
     push_store = (
         DatabasePushNotificationConfigStore(engine) if settings.a2a_persistent_tasks else None
     )
-    a2a_apps = {
-        name: create_a2a_app(
+    a2a_apps = {}
+
+    for name, agent in specialists.items():
+        if name in published:
+            agent_url = published[name]
+        else:
+            agent_url = f"{fallback}/a2a/{name}"
+
+        # Only the conversion agent is served over gRPC, and only when the
+        # gRPC server is on (see the lifespan in erebots/server/app.py).
+        if name == "conversion" and settings.a2a_grpc_port > 0:
+            grpc_url = f"localhost:{settings.a2a_grpc_port}"
+        else:
+            grpc_url = None
+
+        app = create_a2a_app(
             agent,
-            url=published.get(name, f"{fallback}/a2a/{name}"),
+            url=agent_url,
             task_store=task_store,
             push_config_store=push_store,
+            grpc_url=grpc_url,
         )
-        for name, agent in specialists.items()
-    }
+        a2a_apps[name] = app
 
     orchestrator = OrchestratorAgent(
         api_key=settings.orchestrator_api_key,
