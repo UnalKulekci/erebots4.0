@@ -6,11 +6,11 @@ carried in the artifact ``metadata``) as a completed task. ``create_a2a_app``
 returns a Starlette app meant to be mounted at the path part of ``url`` (e.g.
 ``/a2a/conversion``); the agent card advertises the full external ``url``.
 
-Two of the spec's three bindings are served, both off the same request handler:
-JSON-RPC at the mount root and HTTP+JSON (REST) on the paths below it. gRPC is
-deliberately absent — it cannot be mounted in this ASGI app, so it would need a
-server and a port of its own, outside the middleware that authenticates every
-other route.
+Two of the spec's three bindings are served by this app, both off the same
+request handler: JSON-RPC at the mount root and HTTP+JSON (REST) on the paths
+below it. gRPC, the third one, cannot be mounted in this ASGI app, so it has
+its own server and port (see erebots/agents/a2a/grpc_server.py). That server
+calls the same handler and checks the same service token.
 """
 
 from __future__ import annotations
