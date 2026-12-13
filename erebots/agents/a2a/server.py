@@ -935,26 +935,37 @@ class _GuardedRequestHandler(HistoryPreservingHandler):
             raise UnsupportedOperationError("task expired awaiting input")
 
 
-def supported_interfaces(url: str) -> list[T.AgentInterface]:
+def supported_interfaces(url: str, 
+                         grpc_url: str | None = None
+                                                    ) -> list[T.AgentInterface]:
     """The bindings this server speaks, as the card must declare them.
 
-    Both are served by the same request handler, so they answer the same
-    operations with the same semantics — which is what a card declaring two
-    bindings promises. gRPC is deliberately absent: it needs a server of its
-    own, outside the ASGI stack that carries this app's authentication.
+    JSON-RPC and HTTP+JSON are served by the same request handler, so they
+    answer the same operations with the same semantics — which is what a card
+    declaring several bindings promises. gRPC is declared only when
+    ``grpc_url`` is given, that is when its own server is running (see
+    :mod:`erebots.agents.a2a.grpc_server`); it runs the same handler too.
+    It comes last, so a client that takes the first binding it supports
+    keeps using JSON-RPC.
 
     The JSON-RPC endpoint sits at the mount root and is advertised with a
     trailing slash (see :func:`create_a2a_app`); the REST paths hang off the
     mount itself (``<mount>/message:send``), so that one drops the slash.
+    ``grpc_url`` is a gRPC target, ``host:port``, with no scheme.
     """
-    return [
+    interfaces = [
         T.AgentInterface(url=url, protocol_binding="JSONRPC", protocol_version="1.0"),
         T.AgentInterface(url=url.rstrip("/"), protocol_binding="HTTP+JSON", protocol_version="1.0"),
     ]
+    if grpc_url:
+        interfaces.append(
+            T.AgentInterface(url=grpc_url, protocol_binding="GRPC", protocol_version="1.0")
+        )
+    return interfaces
 
 
 def _build_card(
-    agent: BaseAgent, url: str, version: str, has_extended_card: bool = False
+    agent: BaseAgent, url: str, version: str, has_extended_card: bool = False, grpc_url: str | None = None
 ) -> T.AgentCard:
     """Build the protobuf AgentCard advertised at the well-known endpoint.
 
@@ -983,7 +994,7 @@ def _build_card(
             push_notifications=True,
             extended_agent_card=has_extended_card,
         ),
-        supported_interfaces=supported_interfaces(url),
+        supported_interfaces=supported_interfaces(url,grpc_url),
         skills=skills,
     )
 
@@ -1008,6 +1019,7 @@ def create_a2a_app(
     task_store: TaskStore | None = None,
     push_config_store: PushNotificationConfigStore | None = None,
     extended_card: T.AgentCard | None = None,
+    grpc_url: str | None = None
 ) -> Starlette:
     """Create an A2A Starlette app exposing ``agent``.
 
@@ -1038,7 +1050,7 @@ def create_a2a_app(
     # must hit "<mount>/" — the bare "<mount>" would need a slash-redirect, which
     # a catch-all UI mount at the app root would swallow (observed 404).
     url = url.rstrip("/") + "/"
-    card = _build_card(agent, url, version, has_extended_card=extended_card is not None)
+    card = _build_card(agent, url, version, has_extended_card=extended_card is not None,grpc_url=grpc_url)
     # Executor and handler share the store: the executor needs it to expire
     # tasks parked in input-required after the request is over.
     store = task_store or InMemoryTaskStore()
