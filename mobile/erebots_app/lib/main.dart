@@ -1,10 +1,10 @@
 import 'dart:io'; // SecurityContext, Platform
 
+import 'package:erebots_app/keycloak_login_page.dart';
 import 'package:flutter/foundation.dart'; // kDebugMode
 import 'package:flutter/services.dart'; // rootBundle
 import 'package:material_ui/material_ui.dart';
 
-import 'assistant_picker_page.dart';
 
 Future<void> main() async {
   // rootBundle needs the Flutter engine, so start it before runApp
@@ -25,5 +25,5 @@ Future<void> main() async {
     }
   }
 
-  runApp(const MaterialApp(home: AssistantPickerPage()));
+  runApp(const MaterialApp(home: KeycloakLoginPage()));
 }
