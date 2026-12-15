@@ -1,10 +1,11 @@
 import 'dart:io'; // SecurityContext, Platform
 
-import 'package:erebots_app/keycloak_login_page.dart';
 import 'package:flutter/foundation.dart'; // kDebugMode
 import 'package:flutter/services.dart'; // rootBundle
 import 'package:material_ui/material_ui.dart';
 
+import 'assistant_picker_page.dart';
+import 'auth.dart'; // navigatorKey
 
 Future<void> main() async {
   // rootBundle needs the Flutter engine, so start it before runApp
@@ -25,5 +26,9 @@ Future<void> main() async {
     }
   }
 
-  runApp(const MaterialApp(home: KeycloakLoginPage()));
+  runApp(MaterialApp(
+    navigatorKey: navigatorKey, // lets auth.dart open the login page without a context
+    debugShowCheckedModeBanner: false, // hides the DEBUG label in the corner
+    home: const AssistantPickerPage(),
+  ));
 }
